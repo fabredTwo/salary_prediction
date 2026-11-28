@@ -1,0 +1,73 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  azureServiceConnection: 'sc-azure-laboratorio'
+  resourceGroup: 'rg-salary-prediction'
+  acrName: 'REEMPLAZAR_NOMBRE_ACR'
+  containerAppName: 'salary-prediction'
+  imageRepository: 'salary-prediction'
+  imageTag: '$(Build.BuildId)'
+
+stages:
+  - stage: Build
+    displayName: Build and push Docker image
+    jobs:
+      - job: BuildImage
+        steps:
+          - checkout: self
+          - task: AzureCLI@2
+            displayName: Build and push to ACR
+            inputs:
+              azureSubscription: '$(azureServiceConnection)'
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                LOGIN_SERVER=$(az acr show --name '$(acrName)' --query loginServer -o tsv)
+                az acr login --name '$(acrName)'
+                IMAGE="$LOGIN_SERVER/$(imageRepository):$(imageTag)"
+                docker build -f Dockerfile.azure -t "$IMAGE" .
+                docker push "$IMAGE"
+
+  - stage: Deploy
+    displayName: Deploy to Azure Container Apps
+    dependsOn: Build
+    condition: succeeded()
+    jobs:
+      - deployment: DeployApplication
+        environment: salary-production
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: AzureCLI@2
+                  displayName: Update application and verify health
+                  inputs:
+                    azureSubscription: '$(azureServiceConnection)'
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      set -euo pipefail
+                      LOGIN_SERVER=$(az acr show --name '$(acrName)' --query loginServer -o tsv)
+                      IMAGE="$LOGIN_SERVER/$(imageRepository):$(imageTag)"
+                      az containerapp update \
+                        --name '$(containerAppName)' \
+                        --resource-group '$(resourceGroup)' \
+                        --image "$IMAGE" \
+                        --output none
+                      FQDN=$(az containerapp show \
+                        --name '$(containerAppName)' \
+                        --resource-group '$(resourceGroup)' \
+                        --query properties.configuration.ingress.fqdn -o tsv)
+                      test -n "$FQDN"
+                      curl --fail --silent --show-error \
+                        --retry 12 --retry-delay 10 --retry-all-errors \
+                        --max-time 30 "https://$FQDN/health"
+                      echo
+                      echo "Application URL: https://$FQDN"
