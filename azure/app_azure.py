@@ -13,7 +13,7 @@ def home():
 
 @app.get("/health")
 def healthcheck():
-    return {"message": "Salary Prediction API Azure activa"}
+    return {"message": "CI/CD Backend Azure funcionando - Version 2"}
 
 
 @app.post("/predict")
