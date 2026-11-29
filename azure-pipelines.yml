@@ -33,3 +33,16 @@ steps:
         --name slorquestadorcontainer \
         --resource-group Application_Group \
         --image containersalaryprediction.azurecr.io/$(imageRepository):$(tag)      
+        
+# Preparación del frontend
+- script: |
+    mkdir -p deploy
+    cp azure/index_azure.html deploy/index.html
+
+# Despliegue del frontend en Azure Static Web Apps
+- task: AzureStaticWebApp@0
+  inputs:
+    app_location: 'deploy'
+    output_location: ''
+    skip_app_build: true
+    azure_static_web_apps_api_token: $(SWA_DEPLOYMENT_TOKEN)        
