@@ -21,6 +21,3 @@ class SalaryPredictor:
         df_scaled = self.scaler.transform(df)
         prediction = self.model.predict(df_scaled)[0]
         return float(prediction)
-
-
-
