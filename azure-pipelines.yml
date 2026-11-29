@@ -7,7 +7,7 @@ pool:
 variables:
   dockerRegistryServiceConnection: '6c0904fb-7410-457e-b08c-20e584b01a1e'
   imageRepository: 'salaryprediction_azure'
-  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile.azure'
+  dockerfilePath: '$(Build.SourcesDirectory)/azure/Dockerfile.azure'
   tag: '$(Build.BuildId)'
 
 steps:
