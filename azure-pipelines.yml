@@ -21,3 +21,14 @@ steps:
     buildContext: '$(Build.SourcesDirectory)'
     tags: |
       $(tag)
+
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: 'sc-azure-deployment'
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+      az containerapp update \
+        --name slorquestadorcontainer \
+        --resource-group Application_Group \
+        --image containersalaryprediction.azurecr.io/$(imageRepository):$(tag)      
