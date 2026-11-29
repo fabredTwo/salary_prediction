@@ -1,0 +1,15 @@
+ El volumen de la unidad C no tiene etiqueta.
+ El n£mero de serie del volumen es: 8A7D-5C08
+
+ Directorio de C:\Users\USUARIO\OneDrive\Escritorio\Maestria IA\Herramientas de Estudio\Segundo semestre\Proyectos\salarypredict\azure
+
+28/11/2026  19:49    <DIR>          .
+27/11/2026  22:05    <DIR>          ..
+27/11/2026  23:04             1.039 app_azure.py
+27/11/2026  22:24             2.695 azure-pipelines.yml
+28/11/2026  12:04               343 Dockerfile.azure
+28/11/2026  12:00                 4 Dockerfile.azure.dockerignore
+27/11/2026  22:24            18.879 index_azure.html
+28/11/2026  19:49                 0 joderes.txt
+               6 archivos         22.960 bytes
+               2 dirs  10.080.284.672 bytes libres

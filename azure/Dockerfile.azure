@@ -9,8 +9,8 @@ COPY requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app.py app_azure.py model.py ./
-COPY salary_model.pkl index_azure.html ./
+COPY azure/app_azure.py ./
+COPY model.py salary_model.pkl ./
 
 EXPOSE 8000
 
