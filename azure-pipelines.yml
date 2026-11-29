@@ -11,6 +11,7 @@ variables:
   tag: '$(Build.BuildId)'
 
 steps:
+#Docker@2: construcción y publicación de la imagen.
 - task: Docker@2
   displayName: Build and Push
   inputs:
@@ -21,7 +22,7 @@ steps:
     buildContext: '$(Build.SourcesDirectory)'
     tags: |
       $(tag)
-
+#AzureCLI@2: despliegue automático del contenedor.
 - task: AzureCLI@2
   inputs:
     azureSubscription: 'sc-azure-deployment'
