@@ -33,7 +33,7 @@ def get_predictor():
 
 @app.get("/putario")
 def healthcheck():
-    return {"message": "vamos a joder"}
+    return {"message": "carga backend desde github"}
 
 
 @app.post("/predict")
