@@ -40,7 +40,7 @@ jobs:
       - name: Prepare Azure Artifact
         run: |
           mkdir -p deploy
-          cp index_azure.html deploy/index.html
+          cp azure/index_azure.html deploy/index.html
 
       - name: Build And Deploy
         id: builddeploy

@@ -32,7 +32,7 @@ stages:
                 LOGIN_SERVER=$(az acr show --name '$(acrName)' --query loginServer -o tsv)
                 az acr login --name '$(acrName)'
                 IMAGE="$LOGIN_SERVER/$(imageRepository):$(imageTag)"
-                docker build -f Dockerfile.azure -t "$IMAGE" .
+                docker build -f azure/Dockerfile.azure -t "$IMAGE" .
                 docker push "$IMAGE"
 
   - stage: Deploy
