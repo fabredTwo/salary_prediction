@@ -5,7 +5,7 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  dockerRegistryServiceConnection: '4d55b7bb-60e2-4cf9-a966-1e81cb159941'
+  dockerRegistryServiceConnection: '3b5c4707-259b-458f-8a41-f86ff47fe3da'
   imageRepository: 'salaryprediction_azure'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile.azure'
   tag: '$(Build.BuildId)'
